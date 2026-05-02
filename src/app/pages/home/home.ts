@@ -1,4 +1,4 @@
-import { Component, computed, inject, ViewChild } from '@angular/core';
+import { Component, inject, ViewChild } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { MATERIAL_IMPORTS } from '../../shared/material-imports';
 import { Footer } from '../../layout/footer/footer';
@@ -17,13 +17,13 @@ export class Home {
   router = inject(Router);
   @ViewChild('sidenav') sidenav?: MatSidenav;
 
-  titulo: string = 'Bienvenidos INA APP! xxxxx';
-
   opened: boolean = true;
 
   menuItems = [
-    { icon: 'home', label: 'Incio', route: '/dashboard' },
-    { icon: 'category', label: 'Categoria', route: '/listaCategorias' },
+    { icon: 'home', label: 'Inicio', route: '/listaOrdenes' },
+    { icon: 'people', label: 'Clientes', route: '/listaClientes' },
+    { icon: 'memory', label: 'Equipos', route: '/listaEquipos' },
+    { icon: 'assignment', label: 'Órdenes', route: '/listaOrdenes' },
     { icon: 'people', label: 'Usuarios', route: '/listaUsuarios' },
   ];
 

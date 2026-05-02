@@ -16,7 +16,7 @@ export class UsuarioForm {
   data = inject(MAT_DIALOG_DATA) as { usuario: Usuario | null; isModificar: boolean };
 
   hidePassword = true;
-  roles = ['user', 'admin'];  // En minúsculas como están en la enum del backend
+  roles = ['admin', 'tecnico'];
 
   form = this.fb.group({
     username: [
@@ -36,7 +36,6 @@ export class UsuarioForm {
   });
 
   constructor() {
-    console.log('Datos recibidos:', this.data);
     if (!this.data.isModificar && this.data.usuario) {
       this.form.disable();
     }
@@ -49,7 +48,6 @@ export class UsuarioForm {
   guardar() {
     if (this.form.valid) {
       const usuarioData = this.form.value as Omit<Usuario, 'id'>;
-      console.log('Datos a guardar:', usuarioData);
       this.dialogRef.close(usuarioData);
     }
   }

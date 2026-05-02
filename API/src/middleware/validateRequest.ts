@@ -36,21 +36,18 @@ export const validateRequest =
         errors: any[];
       }> = [];
 
-      // PARAMS
       if (config.params) {
         const { dto, errors } = await validatePart(req.params, config.params);
         if (errors.length) allErrors.push({ source: 'params', errors });
         else req.params = dto as any;
       }
 
-      // QUERY
       if (config.query) {
         const { dto, errors } = await validatePart(req.query, config.query);
         if (errors.length) allErrors.push({ source: 'query', errors });
         else req.query = dto as any;
       }
 
-      // BODY
       if (config.body) {
         const { dto, errors } = await validatePart(req.body, config.body);
         if (errors.length) allErrors.push({ source: 'body', errors });

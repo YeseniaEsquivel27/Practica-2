@@ -1,0 +1,34 @@
+# Dependencias
+node_modules/
+API/node_modules/
+
+# Builds y artefactos de Angular
+dist/
+.angular/
+out-tsc/
+
+# Coverage y caches
+coverage/
+.cache/
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Entornos y secretos locales
+.env
+.env.*
+!.env.example
+
+# IDE y sistema operativo
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+!.vscode/settings.json
+*.swp

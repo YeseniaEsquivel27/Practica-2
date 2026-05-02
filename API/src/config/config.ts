@@ -1,3 +1,3 @@
 export default {
-  jwtSecret: "your_jwt_secret_key",
+  jwtSecret: process.env.JWT_SECRET || "change_this_jwt_secret",
 };

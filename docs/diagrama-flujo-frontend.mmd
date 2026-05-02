@@ -1,0 +1,31 @@
+flowchart TD
+    A[Usuario entra a la aplicacion] --> B{Existe token en localStorage}
+    B -- No --> C[Ir a login]
+    B -- Si --> D[AuthGuard valida acceso]
+    D --> E[Entrar a modulo protegido]
+
+    C --> F[Usuario escribe credenciales]
+    F --> G[AuthService hace POST a api/auth/login]
+    G --> H{Login correcto}
+    H -- No --> I[Mostrar mensaje de error]
+    H -- Si --> J[Guardar token usuario y rol]
+    J --> K[Redirigir al listado]
+
+    E --> L[Pagina solicita datos]
+    K --> L
+    L --> M[Servicio Angular usa HttpClient]
+    M --> N[authInterceptor adjunta token]
+    N --> O[Request hacia backend]
+    O --> P{Viene token renovado en headers}
+    P -- Si --> Q[Actualizar token en sesion]
+    P -- No --> R[Seguir flujo normal]
+    Q --> S[Renderizar datos]
+    R --> S
+
+    S --> T{Accion del usuario}
+    T -- Consultar --> U[GET a la API]
+    T -- Crear o editar --> V[POST o PATCH a la API]
+    T -- Eliminar --> W[DELETE a la API]
+    U --> N
+    V --> N
+    W --> N

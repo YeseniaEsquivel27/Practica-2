@@ -1,0 +1,39 @@
+<h2 mat-dialog-title>{{ data.isModificar ? 'Modificar Cliente' : data.cliente ? 'Detalle de Cliente' : 'Crear Cliente' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="cliente-form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Identificación</mat-label>
+      <input matInput formControlName="identificacion" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nombre</mat-label>
+      <input matInput formControlName="nombre" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Teléfono</mat-label>
+      <input matInput formControlName="telefono" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Dirección</mat-label>
+      <textarea matInput rows="3" formControlName="direccion"></textarea>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button mat-dialog-close>Cancelar</button>
+  @if (!data.cliente || data.isModificar) {
+    <button mat-raised-button color="primary" [disabled]="form.invalid" (click)="guardar()">
+      {{ data.isModificar ? 'Guardar' : 'Crear' }}
+    </button>
+  }
+</mat-dialog-actions>

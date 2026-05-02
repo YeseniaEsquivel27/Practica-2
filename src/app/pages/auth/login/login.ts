@@ -16,7 +16,6 @@ import { Router } from '@angular/router';
 export class Login {
   private fb = inject(FormBuilder);
   private router = inject(Router);
-  //inyecicon de dependencias, para acceder al objeto de servicio de autenticacion
   private authService = inject(AuthService);
 
   loginForm = this.fb.group({
@@ -29,7 +28,7 @@ export class Login {
       this.authService.login(this.loginForm.value as LoginModel).subscribe({
         next: (resp) => {
           this.authService.saveSession(resp);
-          this.router.navigate(['/dashboard'], { replaceUrl: true });
+          this.router.navigate(['/listaOrdenes'], { replaceUrl: true });
         },
         error: (error) => {
           console.error('Error en login:', error);

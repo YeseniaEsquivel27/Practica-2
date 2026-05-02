@@ -1,6 +1,7 @@
-import { Column, Entity, PrimaryColumn, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 import * as bcrypt from "bcryptjs";
 import { UserRole } from "../enums/enums";
+import { OrdenServicio } from "./OrdenServicio";
 
 @Entity({ name: "tbUsuarios" })
 export class Usuario {
@@ -17,26 +18,25 @@ export class Usuario {
     type: "enum",
     enum: UserRole,
     nullable: false,
-    default: UserRole.USER,
+    default: UserRole.TECNICO,
   })
   role: UserRole;
 
+  @Column({ default: true, nullable: false })
+  activo: boolean;
+
+  @OneToMany(() => OrdenServicio, (orden) => orden.tecnico)
+  ordenesAsignadas: OrdenServicio[];
+
+  @OneToMany(() => OrdenServicio, (orden) => orden.creador)
+  ordenesCreadas: OrdenServicio[];
+
   hashPassword(): void {
-    // Aquí puedes implementar la lógica para hashear la contraseña
-    // Por ejemplo, usando bcrypt:
-    // this.password = bcrypt.hashSync(this.password, saltRounds);
-
-    // saltRounds es el número de rondas de salting que deseas aplicar
     const saltRounds = bcrypt.genSaltSync(10);
-
-    // Hashear la contraseña
     this.password = bcrypt.hashSync(this.password, saltRounds);
   }
 
-  // Método para verificar la contraseña
   checkPassword(unhashedPassword: string): boolean {
-    // Aquí puedes implementar la lógica para verificar la contraseña
-    // Por ejemplo, usando bcrypt:
     return bcrypt.compareSync(unhashedPassword, this.password);
   }
 }

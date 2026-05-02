@@ -7,14 +7,12 @@ import {
 } from "class-validator";
 import { UserRole } from "../enums/enums";
 
-//DTO para la respuesta de usuario
 export class UsuarioResponseDto {
   id!: number;
   username!: string;
   password!: string;
   role!: string;
 }
-//aplicar validaciones a los campos de usuario con class-validator
 export class createUpateUsuarioDto {
   @MinLength(6, {
     message: "El nombre de usuario debe tener al menos 6 caracteres",

@@ -1,5 +1,6 @@
-import { HttpInterceptorFn } from '@angular/common/http';
+import { HttpEventType, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
+import { tap } from 'rxjs';
 import { AuthService } from '../services/authServices';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
@@ -10,10 +11,21 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     req = req.clone({
       setHeaders: {
         token: token,
+        Authorization: `Bearer ${token}`,
       },
     });
   }
 
-  return next(req);
-};
+  return next(req).pipe(
+    tap((event) => {
+      if (event.type !== HttpEventType.Response) {
+        return;
+      }
 
+      const refreshedToken = event.headers.get('token');
+      if (refreshedToken) {
+        authService.updateToken(refreshedToken);
+      }
+    }),
+  );
+};

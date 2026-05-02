@@ -3,25 +3,30 @@ import { authGuard } from './guards/auth-guard';
 
 export const routes: Routes = [
   {
-    path: 'inicio',
-    loadComponent: () => import('./pages/home/home').then((m) => m.Home),
-  },
-  {
     path: 'login',
     loadComponent: () => import('./pages/auth/login/login').then((m) => m.Login),
   },
   {
-    path: 'dashboard',
-    loadComponent: () => import('./pages/dashboard/dashboard').then((m) => m.Dashboard),
+    path: 'listaClientes',
     canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/clientes/lista-cliente/lista-cliente').then((m) => m.ListaCliente),
   },
   {
-    path: 'listaCategorias',
+    path: 'listaEquipos',
+    canActivate: [authGuard],
     loadComponent: () =>
-      import('./pages/categorias/lista-categoria/lista-categoria').then((m) => m.ListaCategoria),
+      import('./pages/equipos/lista-equipo/lista-equipo').then((m) => m.ListaEquipo),
+  },
+  {
+    path: 'listaOrdenes',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/ordenes/lista-orden/lista-orden').then((m) => m.ListaOrden),
   },
   {
     path: 'listaUsuarios',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./pages/usuarios/lista-usuario/lista-usuario').then((m) => m.ListaUsuario),
   },

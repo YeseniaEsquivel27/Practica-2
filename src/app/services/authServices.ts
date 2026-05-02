@@ -7,7 +7,6 @@ import { HttpClient } from '@angular/common/http';
   providedIn: 'root',
 })
 export class AuthService {
-  //signal
   private tokenSignal = signal<string | null>(
     typeof window !== 'undefined' ? localStorage.getItem('token') : null,
   );
@@ -23,20 +22,28 @@ export class AuthService {
 
   saveSession(resp: LoginResponse): void {
     localStorage.setItem('token', resp.token);
-    localStorage.setItem('usuario', resp.user.toString());
+    localStorage.setItem('usuario', JSON.stringify(resp.user));
     localStorage.setItem('rol', resp.role);
 
     this.tokenSignal.set(resp.token);
+  }
+
+  updateToken(token: string): void {
+    if (typeof window === 'undefined' || !token.trim()) {
+      return;
+    }
+
+    localStorage.setItem('token', token);
+    this.tokenSignal.set(token);
   }
 
   logout(): void {
     localStorage.removeItem('token');
     localStorage.removeItem('usuario');
     localStorage.removeItem('rol');
-    this.tokenSignal.set(null); // Limpiar el signal al cerrar sesión
+    this.tokenSignal.set(null);
   }
 
-  // Obtener token
   getToken(): string | null {
     if (typeof window !== 'undefined') {
       return localStorage.getItem('token');
@@ -44,8 +51,24 @@ export class AuthService {
     return null;
   }
 
-  //  Obtener usuario
   getUsuario(): string | null {
     return localStorage.getItem('usuario');
+  }
+
+  getUsuarioData(): LoginResponse['user'] | null {
+    if (typeof window === 'undefined') {
+      return null;
+    }
+
+    const usuario = localStorage.getItem('usuario');
+    if (!usuario) {
+      return null;
+    }
+
+    try {
+      return JSON.parse(usuario) as LoginResponse['user'];
+    } catch {
+      return null;
+    }
   }
 }

@@ -1,0 +1,167 @@
+<h2 mat-dialog-title class="dialog-title">
+  <mat-icon>
+    {{ data.isModificar ? 'edit' : data.orden ? 'visibility' : 'add_circle' }}
+  </mat-icon>
+  <span>
+    {{
+      data.isModificar
+        ? 'Modificar Orden'
+        : data.orden
+          ? 'Detalle de Orden'
+          : 'Crear Orden'
+    }}
+  </span>
+</h2>
+
+<mat-dialog-content class="dialog-content">
+  <form [formGroup]="form" class="orden-form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Número orden</mat-label>
+      <input matInput formControlName="numeroOrden" readonly />
+      <mat-icon matSuffix>tag</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Cliente</mat-label>
+      @if (isDetailMode()) {
+        <input matInput [value]="getClienteDetalle()" readonly />
+      } @else {
+        <mat-select formControlName="clienteId" [compareWith]="compareSelectValues">
+          @for (cliente of clientes; track cliente.id) {
+            <mat-option [value]="cliente.id">
+              {{ cliente.nombre }} - {{ cliente.identificacion }}
+            </mat-option>
+          }
+        </mat-select>
+      }
+      <mat-icon matSuffix>person</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Equipo</mat-label>
+      @if (isDetailMode()) {
+        <input matInput [value]="getEquipoDetalle()" readonly />
+      } @else {
+        <mat-select formControlName="equipoClienteId" [compareWith]="compareSelectValues">
+          @for (equipo of equiposFiltrados; track equipo.id) {
+            <mat-option [value]="equipo.id">
+              {{ equipo.tipoEquipo }} - {{ equipo.marca }} {{ equipo.modelo }} - {{ equipo.serie }}
+            </mat-option>
+          }
+        </mat-select>
+      }
+      <mat-icon matSuffix>computer</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Técnico</mat-label>
+      @if (isDetailMode()) {
+        <input matInput [value]="getTecnicoDetalle()" readonly />
+      } @else {
+        <mat-select formControlName="tecnicoId" [compareWith]="compareSelectValues">
+          @for (tecnico of tecnicos; track tecnico.id) {
+            <mat-option [value]="tecnico.id">
+              {{ tecnico.username }}
+            </mat-option>
+          }
+        </mat-select>
+      }
+      <mat-icon matSuffix>build</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Creado por (ID usuario)</mat-label>
+      <input matInput type="number" formControlName="creadoPor" readonly />
+      <mat-icon matSuffix>badge</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Estado</mat-label>
+      @if (isDetailMode()) {
+        <input matInput [value]="form.controls.estadoOrden.value" readonly />
+      } @else {
+        <mat-select formControlName="estadoOrden" [compareWith]="compareSelectValues">
+          @for (estado of estados; track estado) {
+            <mat-option [value]="estado">{{ estado }}</mat-option>
+          }
+        </mat-select>
+      }
+      <mat-icon matSuffix>pending_actions</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Prioridad</mat-label>
+      @if (isDetailMode()) {
+        <input matInput [value]="form.controls.prioridad.value" readonly />
+      } @else {
+        <mat-select formControlName="prioridad" [compareWith]="compareSelectValues">
+          @for (prioridad of prioridades; track prioridad) {
+            <mat-option [value]="prioridad">{{ prioridad }}</mat-option>
+          }
+        </mat-select>
+      }
+      <mat-icon matSuffix>priority_high</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Diagnóstico</mat-label>
+      <textarea matInput rows="3" formControlName="diagnostico"></textarea>
+      <mat-icon matSuffix>description</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Solución</mat-label>
+      <textarea matInput rows="3" formControlName="solucion"></textarea>
+      <mat-icon matSuffix>task_alt</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Costo mano de obra</mat-label>
+      <input matInput type="number" formControlName="costoManoObra" />
+      <mat-icon matSuffix>payments</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Costo repuestos</mat-label>
+      <input matInput type="number" formControlName="costoRepuestos" />
+      <mat-icon matSuffix>inventory_2</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Total</mat-label>
+      <input matInput type="number" formControlName="total" readonly />
+      <mat-icon matSuffix>calculate</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Fecha creación</mat-label>
+      <input matInput type="datetime-local" formControlName="fechaCreacion" />
+      <mat-icon matSuffix>event</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Fecha asignación</mat-label>
+      <input matInput type="datetime-local" formControlName="fechaAsignacion" />
+      <mat-icon matSuffix>schedule</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Fecha finalización</mat-label>
+      <input matInput type="datetime-local" formControlName="fechaFinalizacion" />
+      <mat-icon matSuffix>event_available</mat-icon>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="dialog-actions">
+  <button mat-stroked-button mat-dialog-close>
+    <mat-icon>close</mat-icon>
+    Cancelar
+  </button>
+  @if (!data.orden || data.isModificar) {
+    <button mat-raised-button color="primary" [disabled]="form.invalid" (click)="guardar()">
+      <mat-icon>{{ data.isModificar ? 'save' : 'add' }}</mat-icon>
+      {{ data.isModificar ? 'Guardar' : 'Crear' }}
+    </button>
+  }
+</mat-dialog-actions>

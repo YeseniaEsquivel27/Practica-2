@@ -35,7 +35,7 @@ export class ListaUsuario implements OnInit, AfterViewInit {
   loadUsuarios(): void {
     this.usuarioService.getUsuarios().subscribe({
       next: (data) => {
-        this.dataSource.data = data;
+        this.dataSource.data = data.filter((usuario) => usuario.activo !== false);
         this.table.renderRows();
       },
       error: (error) => {
@@ -73,8 +73,7 @@ export class ListaUsuario implements OnInit, AfterViewInit {
 
       if (isMod && usuario) {
         this.usuarioService.modificarUsuario(result).subscribe({
-          next: (data) => {
-            console.log('Usuario actualizado:', data);
+          next: () => {
             this.snackBar.open('Usuario actualizado correctamente', 'Cerrar', { duration: 3000 });
             this.loadUsuarios();
           },
@@ -85,8 +84,7 @@ export class ListaUsuario implements OnInit, AfterViewInit {
         });
       } else {
         this.usuarioService.createUsuario(result).subscribe({
-          next: (data) => {
-            console.log('Usuario creado:', data);
+          next: () => {
             this.snackBar.open('Usuario creado correctamente', 'Cerrar', { duration: 3000 });
             this.loadUsuarios();
           },
@@ -103,7 +101,6 @@ export class ListaUsuario implements OnInit, AfterViewInit {
     if (confirm(`¿Estás seguro de que deseas eliminar al usuario ${usuario.username}?`)) {
       this.usuarioService.eliminarUsuario(usuario.id).subscribe({
         next: () => {
-          console.log('Usuario eliminado:', usuario.id);
           this.snackBar.open('Usuario eliminado correctamente', 'Cerrar', { duration: 3000 });
           this.loadUsuarios();
         },

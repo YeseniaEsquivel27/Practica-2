@@ -2,8 +2,9 @@ export const environment = {
   production: false,
   apiUrl: 'http://localhost:3000/',
   endpoints: {
-    categorias: 'api/categorias',
-    productos: 'api/productos',
+    clientes: 'api/clientes',
+    equipos: 'api/equipos',
+    ordenes: 'api/ordenes',
     usuarios: 'api/usuarios',
   },
 };

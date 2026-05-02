@@ -1,0 +1,64 @@
+<h2 mat-dialog-title>{{ data.isModificar ? 'Modificar Equipo' : data.equipo ? 'Detalle de Equipo' : 'Crear Equipo' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Cliente</mat-label>
+      <mat-select formControlName="clienteId" [compareWith]="compareSelectValues">
+        @for (cliente of clientes; track cliente.id) {
+          <mat-option [value]="cliente.id">
+            {{ cliente.nombre }} - {{ cliente.identificacion }}
+          </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Tipo de equipo</mat-label>
+      <input matInput formControlName="tipoEquipo" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Marca</mat-label>
+      <input matInput formControlName="marca" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Modelo</mat-label>
+      <input matInput formControlName="modelo" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Serie</mat-label>
+      <input matInput formControlName="serie" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Descripción falla</mat-label>
+      <textarea matInput rows="3" formControlName="descripcionFalla"></textarea>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Fecha ingreso</mat-label>
+      <input matInput type="date" formControlName="fechaIngreso" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Estado</mat-label>
+      <mat-select formControlName="estadoEquipo" [compareWith]="compareSelectValues">
+        @for (estado of estados; track estado) {
+          <mat-option [value]="estado">{{ estado }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button mat-dialog-close>Cancelar</button>
+  @if (!data.equipo || data.isModificar) {
+    <button mat-raised-button color="primary" [disabled]="form.invalid" (click)="guardar()">
+      {{ data.isModificar ? 'Guardar' : 'Crear' }}
+    </button>
+  }
+</mat-dialog-actions>

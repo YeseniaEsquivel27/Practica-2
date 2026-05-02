@@ -1,0 +1,49 @@
+<button mat-button color="primary" (click)="createModificaOrden(null, false)">
+  <mat-icon>add</mat-icon>
+  Crear
+</button>
+<mat-form-field>
+  <mat-label>Filtro</mat-label>
+  <input matInput (keyup)="applyFilter($event)" placeholder="Ex. OS-001" #input />
+</mat-form-field>
+
+<div class="mat-elevation-z8">
+  <table mat-table [dataSource]="dataSource" matSort>
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
+      <td mat-cell *matCellDef="let row">{{ row.id }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="numeroOrden">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Número orden</th>
+      <td mat-cell *matCellDef="let row">{{ row.numeroOrden }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="estadoOrden">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Estado</th>
+      <td mat-cell *matCellDef="let row">{{ row.estadoOrden }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="prioridad">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Prioridad</th>
+      <td mat-cell *matCellDef="let row">{{ row.prioridad }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="acciones">
+      <th mat-header-cell *matHeaderCellDef>Acciones</th>
+      <td mat-cell *matCellDef="let row">
+        <button mat-button color="primary" (click)="createModificaOrden(row, true)">Editar</button>
+        <button mat-button color="warn" (click)="eliminarOrden(row)">Eliminar</button>
+        <button mat-button color="accent" (click)="createModificaOrden(row, false)">Detalle</button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    <tr class="mat-row" *matNoDataRow>
+      <td class="mat-cell" colspan="5">No data matching the filter "{{ input.value }}"</td>
+    </tr>
+  </table>
+
+  <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]"></mat-paginator>
+</div>

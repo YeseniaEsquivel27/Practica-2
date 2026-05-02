@@ -1,26 +1,23 @@
 import { Request, Response } from "express";
-import { getRepository } from "typeorm";
 import { AppDataSource } from "../data-source";
 import { Usuario } from "../entities/Usuario";
 
 export class UsuarioController {
-  // Obtener todos los usuarios
   static getUsuarios = async (req: Request, res: Response) => {
     try {
       const repo = AppDataSource.getRepository(Usuario);
-      const usuarios = await repo.find();
+      const usuarios = await repo.find({ where: { activo: true } });
       return res.status(200).json(usuarios);
     } catch (error) {
       return res.status(500).json({ message: "Error al obtener los usuarios" });
     }
   };
 
-  // Obtener usuario por ID
   static getUsuarioById = async (req: Request, res: Response) => {
     try {
       const { id } = req.params;
       const repo = AppDataSource.getRepository(Usuario);
-      const usuario = await repo.findOneBy({ id: parseInt(id as string) });
+      const usuario = await repo.findOneBy({ id: parseInt(id as string), activo: true });
 
       if (!usuario) {
         return res.status(404).json({ message: "Usuario no encontrado" });
@@ -32,15 +29,12 @@ export class UsuarioController {
     }
   };
 
-  // Crear usuario
   static createUsuarios = async (req: Request, res: Response) => {
     try {
       const { username, password, role } = req.body;
 
       const repo = AppDataSource.getRepository(Usuario);
-
-      // Verificar si el username ya existe
-      const existingUser = await repo.findOneBy({ username });
+      const existingUser = await repo.findOneBy({ username, activo: true });
 
       if (existingUser) {
         return res.status(400).json({
@@ -48,10 +42,7 @@ export class UsuarioController {
         });
       }
 
-      // Crear el nuevo usuario
       const newUser = repo.create({ username, password, role });
-
-      // Hashear la contraseña
       newUser.hashPassword();
 
       await repo.save(newUser);
@@ -62,22 +53,20 @@ export class UsuarioController {
     }
   };
 
-  // Actualizar usuario
   static updateUsuario = async (req: Request, res: Response) => {
     try {
       const { id } = req.params;
       const { username, password, role } = req.body;
 
       const repo = AppDataSource.getRepository(Usuario);
-      const usuario = await repo.findOneBy({ id: parseInt(id as string) });
+      const usuario = await repo.findOneBy({ id: parseInt(id as string), activo: true });
 
       if (!usuario) {
         return res.status(404).json({ message: "Usuario no encontrado" });
       }
 
-      // Verificar si el username ya existe en otro usuario
       if (username && username !== usuario.username) {
-        const existingUser = await repo.findOneBy({ username });
+        const existingUser = await repo.findOneBy({ username, activo: true });
         if (existingUser) {
           return res.status(400).json({
             message: "El nombre de usuario (correo electrónico) ya existe",
@@ -85,7 +74,6 @@ export class UsuarioController {
         }
       }
 
-      // Actualizar campos
       if (username) usuario.username = username;
       if (password) {
         usuario.password = password;
@@ -101,18 +89,18 @@ export class UsuarioController {
     }
   };
 
-  // Eliminar usuario
   static deleteUsuario = async (req: Request, res: Response) => {
     try {
       const { id } = req.params;
       const repo = AppDataSource.getRepository(Usuario);
-      const usuario = await repo.findOneBy({ id: parseInt(id as string) });
+      const usuario = await repo.findOneBy({ id: parseInt(id as string), activo: true });
 
       if (!usuario) {
         return res.status(404).json({ message: "Usuario no encontrado" });
       }
 
-      await repo.remove(usuario);
+      usuario.activo = false;
+      await repo.save(usuario);
 
       return res.status(200).json({ message: "Usuario eliminado exitosamente" });
     } catch (error) {
@@ -120,4 +108,3 @@ export class UsuarioController {
     }
   };
 }
-

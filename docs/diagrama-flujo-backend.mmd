@@ -1,0 +1,30 @@
+flowchart TD
+    A[Frontend o Postman envia request] --> B[Express recibe peticion]
+    B --> C{Ruta publica o protegida}
+
+    C -- Publica --> D[Endpoint de login]
+    D --> E[validateRequest revisa body]
+    E --> F[AuthController.login]
+    F --> G[Buscar usuario con TypeORM]
+    G --> H{Usuario valido y password correcto}
+    H -- No --> I[Responder 401]
+    H -- Si --> J[Generar JWT]
+    J --> K[Responder token rol y usuario]
+
+    C -- Protegida --> L[checkJWT]
+    L --> M{Token valido}
+    M -- No --> N[Responder 401]
+    M -- Si --> O[Renovar token en headers]
+    O --> P{La ruta tiene DTO}
+    P -- Si --> Q[validateRequest revisa params o body]
+    P -- No --> R[Continuar]
+    Q --> S{Datos validos}
+    S -- No --> T[Responder 400]
+    S -- Si --> R
+
+    R --> U[Controller]
+    U --> V[Repository]
+    V --> W[Entidad]
+    W --> X[(MySQL)]
+    X --> Y[Resultado]
+    Y --> Z[Response JSON]
